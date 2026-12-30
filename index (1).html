@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyShine Car Wash</title>
+<style>
+:root{--sky:#38bdf8;--deep:#075985;--mist:#e0f5ff;--white:#fff;--ink:#0c3550;--sun:#ffd84d}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:"Trebuchet MS","Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.6;overflow-x:hidden}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 6%;background:rgba(255,255,255,.9);backdrop-filter:blur(8px)}
+.logo{font-size:1.4rem;font-weight:800;color:var(--deep)}
+nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;transition:.3s}
+nav a:hover{border-color:var(--sky);color:var(--deep)}
+.btn{display:inline-block;position:relative;overflow:hidden;padding:13px 28px;border:0;border-radius:50px;background:var(--sun);color:var(--ink);font:700 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover,.btn:focus-visible{transform:translateY(-4px);box-shadow:0 12px 24px rgba(7,89,133,.3)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:rgba(255,255,255,.65);transform:skewX(-25deg);transition:left .5s}
+.btn:hover::after{left:140%}
+.hero{position:relative;overflow:hidden;min-height:85vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:60px 6%;background:linear-gradient(var(--sky),var(--mist))}
+.hero h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1.05;color:var(--deep);max-width:14ch}
+.hero p{margin:18px 0 28px;font-size:1.15rem;max-width:42ch}
+.hero>*:not(.bubble){position:relative;z-index:1}
+.bubble{position:absolute;bottom:-90px;border-radius:50%;border:2px solid rgba(255,255,255,.9);background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.1) 45%);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh)}}
+section{padding:80px 6%;text-align:center;transition:background .4s}
+section h2{font-size:clamp(1.8rem,5vw,2.6rem);color:var(--deep);margin-bottom:36px}
+section:not(.hero):hover{background:#f3fbff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;max-width:1000px;margin:auto}
+.card{height:100%;padding:32px 24px;border-radius:24px;background:var(--white);border:2px solid var(--mist);transition:transform .3s,box-shadow .3s,border-color .3s,background .3s}
+.card:hover{transform:translateY(-10px);border-color:var(--sky);background:var(--mist);box-shadow:0 18px 36px rgba(56,189,248,.3)}
+.price{font-size:2.4rem;font-weight:800;color:var(--deep);margin:8px 0}
+.card ul{list-style:none;margin-bottom:22px}
+.icon{font-size:2.6rem}
+form{display:grid;gap:14px;max-width:420px;margin:auto}
+input,select{padding:14px;border-radius:14px;border:2px solid var(--sky);font:inherit;width:100%;background:#fff;color:var(--ink)}
+footer{padding:30px 6%;text-align:center;background:var(--deep);color:#fff}
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bubble{display:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🫧 SkyShine</div>
+  <nav><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#book">Book</a></nav>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <h1>Drive out shining like the sky</h1>
+  <p>Gentle foam, spotless glass and a fresh interior, often in under 30 minutes.</p>
+  <a class="btn" href="#book">Book a wash</a>
+</section>
+
+<section id="services">
+  <h2 class="reveal">What we clean</h2>
+  <div class="grid">
+    <div class="reveal"><div class="card"><div class="icon">🚿</div><h3>Exterior wash</h3><p>Soft foam, high-pressure rinse and a streak-free dry.</p></div></div>
+    <div class="reveal"><div class="card"><div class="icon">🧽</div><h3>Interior detail</h3><p>Vacuuming, dashboard care and clean windows inside.</p></div></div>
+    <div class="reveal"><div class="card"><div class="icon">✨</div><h3>Wax and polish</h3><p>A protective coat that keeps paint glossy for longer.</p></div></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2 class="reveal">Pick your shine</h2>
+  <div class="grid">
+    <div class="reveal"><div class="card"><h3>Basic</h3><div class="price">$12</div><ul><li>Foam wash</li><li>Hand dry</li></ul><a class="btn" href="#book" data-plan="Basic">Choose Basic</a></div></div>
+    <div class="reveal"><div class="card"><h3>Plus</h3><div class="price">$25</div><ul><li>Everything in Basic</li><li>Vacuum and windows</li></ul><a class="btn" href="#book" data-plan="Plus">Choose Plus</a></div></div>
+    <div class="reveal"><div class="card"><h3>Premium</h3><div class="price">$45</div><ul><li>Everything in Plus</li><li>Wax and tyre shine</li></ul><a class="btn" href="#book" data-plan="Premium">Choose Premium</a></div></div>
+  </div>
+</section>
+
+<section id="book">
+  <h2 class="reveal">Book your visit</h2>
+  <form class="reveal" id="form">
+    <input type="text" placeholder="Your name" aria-label="Your name" required>
+    <input type="tel" placeholder="Phone number" aria-label="Phone number" required>
+    <select id="plan" aria-label="Wash plan"><option>Basic</option><option>Plus</option><option>Premium</option></select>
+    <button class="btn" type="submit">Request booking</button>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p><strong>SkyShine Car Wash</strong></p>
+  <p>123 Main Street. Open daily, 8 am to 7 pm.</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 3) * 0.1 + 's';
+  observer.observe(el);
+});
+
+const hero = document.getElementById('hero');
+for (let i = 0; i < 18; i++) {
+  const b = document.createElement('span');
+  const size = 15 + Math.random() * 60;
+  b.className = 'bubble';
+  b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 100}%;animation-duration:${7 + Math.random() * 8}s;animation-delay:-${Math.random() * 10}s`;
+  hero.appendChild(b);
+}
+
+document.querySelectorAll('[data-plan]').forEach(a =>
+  a.addEventListener('click', () => document.getElementById('plan').value = a.dataset.plan)
+);
+
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('msg').textContent = 'Demo form: your request has not been sent.';
+});
+</script>
+</body>
+</html>
